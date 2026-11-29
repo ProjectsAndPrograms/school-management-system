@@ -28,6 +28,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $fileInfo = pathinfo($filename);
         $fileExtension = strtolower($fileInfo['extension']);
 
+        $allowedExtensions = array("pdf", "png", "doc", "docx", "jpg", "jpeg", "zip", "tar", "gz");
+        if (!in_array($fileExtension, $allowedExtensions, true)) {
+            echo "Invalid file type!";
+            mysqli_close($conn);
+            exit();
+        }
+
         $newName = $senderId . time() . "." . $fileExtension;
 
         $folder = __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . "notesUploads" . DIRECTORY_SEPARATOR . $newName;
